@@ -68,11 +68,6 @@ Se utiliza PDO con sentencias preparadas para las operaciones de la base de dato
 7. Configurar las credenciales de MySQL.
 8. Acceder a `http://localhost/bookmanager/`.
 
-## Publicación
-
-Servidor remoto: InfinityFree.
-
-URL pública: Pendiente de publicación.
 
 ## Autor
 
