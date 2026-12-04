@@ -1,25 +1,21 @@
 <?php
 
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/models/Tienda.php';
+require_once __DIR__ . '/models/Titulo.php';
 
 // Conectar con la base de datos
 $database = new Database();
 $db = $database->conectar();
 
-// Contar tiendas
-$stmt = $db->prepare("SELECT COUNT(*) FROM tiendas");
-$stmt->execute();
-$totalTiendas = $stmt->fetchColumn();
+// Crear los objetos de los modelos
+$tiendaModel = new Tienda($db);
+$tituloModel = new Titulo($db);
 
-// Contar títulos
-$stmt = $db->prepare("SELECT COUNT(*) FROM titulos");
-$stmt->execute();
-$totalTitulos = $stmt->fetchColumn();
-
-// Contar editoriales
-$stmt = $db->prepare("SELECT COUNT(*) FROM publicadores");
-$stmt->execute();
-$totalEditoriales = $stmt->fetchColumn();
+// Obtener los totales del Dashboard
+$totalTiendas = $tiendaModel->count();
+$totalTitulos = $tituloModel->count();
+$totalEditoriales = $tituloModel->countPublicadores();
 
 require_once __DIR__ . '/includes/header.php';
 

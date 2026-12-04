@@ -114,4 +114,14 @@ class Tienda
 
         return $stmt->execute([':id' => $id]);
     }
+    // Contar las tiendas registradas
+    public function count(): int
+    {
+        $sql = "SELECT COUNT(*) FROM tiendas";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
 }

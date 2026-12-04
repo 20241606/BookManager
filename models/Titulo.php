@@ -156,4 +156,35 @@ class Titulo
 
         return (int) $stmt->fetchColumn();
     }
+    // Verificar si el titulo tiene registros relacionados
+    public function tieneRegistrosRelacionados($id): bool
+    {
+        $consultas = [
+            "SELECT COUNT(*) FROM detalle_venta WHERE id_titulo = :id",
+            "SELECT COUNT(*) FROM titulo_autor WHERE id_titulo = :id",
+            "SELECT COUNT(*) FROM derechos WHERE id_titulo = :id"
+        ];
+
+        foreach ($consultas as $sql) {
+
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute(['id' => $id]);
+
+            if ($stmt->fetchColumn() > 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    // Contar las editoriales registradas
+    public function countPublicadores(): int
+    {
+        $sql = "SELECT COUNT(*) FROM publicadores";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
 }

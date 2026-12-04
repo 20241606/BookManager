@@ -41,20 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
 
             // Verificar si el libro tiene registros relacionados
-            $tablas = ['detalle_venta', 'titulo_autor', 'derechos'];
-
-            foreach ($tablas as $tabla) {
-
-                $stmt = $db->prepare(
-                    "SELECT COUNT(*) FROM $tabla WHERE id_titulo = :id"
-                );
-
-                $stmt->execute(['id' => $id]);
-
-                if ($stmt->fetchColumn() > 0) {
-                    $error = 'No se puede eliminar el libro porque tiene registros relacionados.';
-                    break;
-                }
+            if ($tituloModel->tieneRegistrosRelacionados($id)) {
+                $error = 'No se puede eliminar el libro porque tiene registros relacionados.';
             }
 
             if ($error === '') {
