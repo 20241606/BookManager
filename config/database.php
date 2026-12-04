@@ -10,9 +10,12 @@ class Database
     // Constructor de la clase
     public function __construct()
     {
-        $ruta = __DIR__ . '/database.local.php';
-
-        if (!file_exists($ruta)) {
+        // Seleccionar la configuracion disponible
+        if (file_exists(__DIR__ . '/database.local.php')) {
+            $ruta = __DIR__ . '/database.local.php';
+        } elseif (file_exists(__DIR__ . '/database.hosting.php')) {
+            $ruta = __DIR__ . '/database.hosting.php';
+        } else {
             exit('No se encontro la configuracion de la base de datos.');
         }
 

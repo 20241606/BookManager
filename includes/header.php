@@ -1,5 +1,7 @@
 <?php
-$base = '/bookmanager';
+$base = strpos($_SERVER['SCRIPT_NAME'], '/bookmanager/') === 0
+    ? '/bookmanager'
+    : '';
 ?>
 
 <!DOCTYPE html>

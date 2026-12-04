@@ -8,3 +8,4 @@ prueba*.php
 .idea/
 Thumbs.db
 .DS_Store
+config/database.hosting.php
