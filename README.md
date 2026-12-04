@@ -81,3 +81,22 @@ Matrícula: 20241606
 Instituto Tecnológico de las Américas (ITLA).
 
 Proyecto Final de Programación Web — 2026.
+
+## Publicación del proyecto
+
+BookManager se encuentra publicado en internet mediante el servicio de alojamiento web TinkerHost.
+
+### Acceso al sistema
+
+[Acceder a BookManager](https://bookmanager20241606.thsite.top/)
+
+### Tecnologías utilizadas para el despliegue
+
+- TinkerHost: alojamiento web.
+- PHP: procesamiento del lado del servidor.
+- MySQL: base de datos remota.
+- phpMyAdmin: administración e importación de la base de datos.
+- FileZilla: transferencia de archivos mediante FTP.
+- GitHub: control de versiones del proyecto.
+
+El sistema permite gestionar las tiendas y los títulos registrados en la librería desde un navegador web, sin necesidad de instalar Laragon en el equipo del usuario.
